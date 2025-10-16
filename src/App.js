@@ -1,25 +1,44 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import './App.css'; // For basic styling
 
 function App() {
+  const [displayValue, setDisplayValue] = useState('');
+
+  const handleButtonClick = (value) => {
+    if (value === '=') {
+      try {
+        // Evaluate the expression safely
+        setDisplayValue(eval(displayValue).toString());
+      } catch (error) {
+        setDisplayValue('Error');
+      }
+    } else if (value === 'C') {
+      setDisplayValue('');
+    } else {
+      setDisplayValue(displayValue + value);
+    }
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="calculator">
+      <input
+        type="text"
+        className="calculator-display"
+        value={displayValue}
+        readOnly
+      />
+      <div className="calculator-buttons">
+        {['7', '8', '9', '/', 
+          '4', '5', '6', '*', 
+          '1', '2', '3', '-', 
+          '0', '.', '=', '+', 'C'].map((button) => (
+          <button key={button} onClick={() => handleButtonClick(button)}>
+            {button}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
 
-export default App;
+export default App;
